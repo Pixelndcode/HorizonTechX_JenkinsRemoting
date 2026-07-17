@@ -1,0 +1,199 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 6,
+      "metadata": {
+        "id": "8zQln-evVDls"
+      },
+      "outputs": [],
+      "source": [
+        "with open(\"hello.py\", \"w\") as f:\n",
+        "      f.write('print(\"Hello from Jenkins Build Job\")')"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "jenkinsfile = \"\"\"\n",
+        "pipeline {\n",
+        "    agent any\n",
+        "\n",
+        "        stages {\n",
+        "                stage('Build') {\n",
+        "                            steps {\n",
+        "                                            echo 'Building Project...'\n",
+        "                                                        }\n",
+        "                                                                }\n",
+        "\n",
+        "                                                                        stage('Run') {\n",
+        "                                                                                    steps {\n",
+        "                                                                                                    sh 'python hello.py'\n",
+        "                                                                                                                }\n",
+        "                                                                                                                        }\n",
+        "                                                                                                                            }\n",
+        "                                                                                                                            }\n",
+        "                                                                                                                            \"\"\"\n",
+        "\n",
+        "with open(\"Jenkinsfile\", \"w\") as f:\n",
+        "    f.write(jenkinsfile)"
+      ],
+      "metadata": {
+        "id": "KNefRNB3cCI2"
+      },
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!python hello.py"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "e5kfN3WXcD_H",
+        "outputId": "18b5d2d1-3530-493b-929d-62e073019b3f"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Hello from Jenkins Build Job\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "readme = \"\"\"\n",
+        "# Jenkins Remoting Project\n",
+        "\n",
+        "This project demonstrates Jenkins pipeline execution and build automation.\n",
+        "\n",
+        "## Features\n",
+        "- Jenkins Pipeline\n",
+        "- Build Automation\n",
+        "- Continuous Integration\n",
+        "- Python Script Execution\n",
+        "\n",
+        "## Output\n",
+        "Hello from Jenkins Build Job\n",
+        "\"\"\"\n",
+        "\n",
+        "with open(\"README.md\", \"w\") as f:\n",
+        "    f.write(readme)\n",
+        "\n",
+        "    print(\"README created\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xjOF1XLqcVOK",
+        "outputId": "3b4cd349-0301-422c-8c3c-8364fd96d0e2"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "README created\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!ls"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "AG4c9do2cXc8",
+        "outputId": "4fbe0377-da12-4e19-e129-4c353e5c260b"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "hello.py  Jenkinsfile  README.md  sample_data\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"Hello from Jenkins Build Job\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "hQ3xow9ZcxqU",
+        "outputId": "10b9e297-4e62-4eed-9a35-d658d0e160de"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Hello from Jenkins Build Job\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"Build Successful!\")\n",
+        "print(\"Jenkins Pipeline Executed\")\n",
+        "print(\"Hello from Jenkins Build Job\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "pmz7JJJtc0Xp",
+        "outputId": "13aba188-d697-459e-a8b0-33dfecc36beb"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Build Successful!\n",
+            "Jenkins Pipeline Executed\n",
+            "Hello from Jenkins Build Job\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
